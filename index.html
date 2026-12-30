@@ -7,47 +7,100 @@
 <meta name="description" content="Sungho Kim is a master's student at Sogang University who studies human–robot interaction, expressive robot motion, and assistive robotics.">
 <link rel="stylesheet" href="bulma.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?v=20261230-2">
 </head>
 <body>
-<header><div class="wrap">
+<header><div class="wrap profile">
   <h1>Sungho Kim</h1>
   <p class="role">M.S. student in Media Engineering, Sogang University</p>
-  <div class="bio">
-    <p>I study how robots can recognize when people want help and adapt their behavior to individual preferences. My work with older adults has shaped my interest in how people respond to robot errors and how they decide whether to keep using a robot.</p>
-    <p>I am a graduate researcher in FED Lab, advised by Prof. Sunok Lee. I also collaborate with Prof. Changjoo Nam in AIR Lab.</p>
-  </div>
+  <img class="portrait" src="sungho-kim.webp" width="159" height="205" alt="Sungho Kim">
+  <p class="affiliation">I am a graduate researcher in FED Lab, advised by Prof. Sunok Lee. I also collaborate with Prof. Changjoo Nam and his team in AIR Lab.</p>
   <div class="links">
     <a href="mailto:sungho7373@sogang.ac.kr">sungho7373@sogang.ac.kr</a>
     <a href="https://scholar.google.com/citations?hl=en&amp;user=aK6qIVQAAAAJ">Google Scholar</a>
-    
   </div>
 </div></header>
 
 <main>
-<section><div class="wrap">
-  <h2>Projects</h2>
+<section aria-labelledby="interests"><div class="wrap">
+  <h2 id="interests">Research Interests</h2>
+  <div class="bio">
+    <p>What kind of robot would I want to live with? I imagine one that notices when I need a hand, knows when to step back, and occasionally makes me laugh. I study how robots can learn to make those choices for people with different needs and preferences.</p>
+    <p>My work with older adults has made me especially attentive to people whose needs are often overlooked as technology advances. In a study with 23 older adults, I explored why the same mistake by a robot arm might count as a failure for one person and be perfectly acceptable to another.</p>
+    <p>I want to use what people tell us about these experiences to shape how robots perceive a situation and decide what to do next. For example, how should a robot respond after a mistake? When it offers help, how can it make it easy for someone to say no?</p>
+  </div>
+  <p class="keywords">Human–Robot Interaction, Assistive Robotics, Robot Behavior Design, Human-Centered Robotics</p>
+</div></section>
+
+<section aria-labelledby="projects"><div class="wrap">
+  <h2 id="projects">Selected Projects</h2>
   <article class="proj">
-    <a href="block-sorting.html" aria-label="Open the block sorting project"><video src="block-sorting.mp4" poster="block-sorting.jpg" autoplay muted loop playsinline preload="metadata"></video></a>
-    <div><h3><a href="block-sorting.html">Block Sorting with a Robot Arm</a></h3>
-    <p class="meta">Team project, 2026</p>
-    <p>I co-designed the experiment and helped collect 960 demonstrations for a block-sorting policy. The robot succeeded in 155 of 160 trials on familiar layouts but struggled with new ones.</p></div>
+    <a href="https://app.notion.com/p/44685951fe2e81c09bceedceb67838e6" aria-label="Can Humor Solicit a Response? Private project page on Notion">
+      <svg class="art" viewBox="0 0 400 300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="300" fill="#eff4fa"/>
+        <ellipse cx="175" cy="249" rx="138" ry="8" fill="#dae5f2"/>
+        <g stroke="#193456" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M63 241v-28q0-8 9-8h48q9 0 9 8v28" fill="#a1b8d4"/>
+          <rect x="52" y="235" width="88" height="13" rx="4" fill="#fff"/>
+          <path d="M80 205v-27h32v27" fill="#fff"/>
+          <path d="M96 182 150 74 239 131" fill="none" stroke-width="37"/>
+          <path d="M96 182 150 74 239 131" fill="none" stroke="#fff" stroke-width="31"/>
+          <path d="m102 186 54-107 85 56" fill="none" stroke="#d4e2f1" stroke-width="10"/>
+          <g fill="#365b83"><circle cx="96" cy="182" r="24"/><circle cx="150" cy="74" r="24"/><circle cx="239" cy="131" r="20"/></g>
+          <g fill="#f7faff"><circle cx="96" cy="182" r="12"/><circle cx="150" cy="74" r="12"/><circle cx="239" cy="131" r="9"/></g>
+          <g transform="rotate(-12 245 131)">
+            <rect x="255" y="118" width="20" height="26" rx="4" fill="white"/>
+            <path d="m275 125 15-10h18m-33 22 15 10h18" fill="none" stroke-width="7"/>
+            <rect x="299" y="71" width="66" height="94" rx="3" fill="#3976d4"/>
+            <path d="M315 137h32m-32 11h22" stroke="white" stroke-width="4"/>
+            <circle cx="331" cy="104" r="18" fill="#ffdb84" stroke="none"/>
+            <path d="M325 101v1m12-1v1m-13 6q7 8 14 0"/>
+          </g>
+          <path d="m289 48-4-13m18 12 6-17m6 24 13-8" stroke="#4179c7" stroke-width="4"/>
+          <path d="M65 130q8-42 36-64m-22 59q7-29 22-43" fill="none" stroke="#8caed5" stroke-width="3"/>
+        </g>
+      </svg>
+    </a>
+    <div>
+      <h3><a href="https://app.notion.com/p/44685951fe2e81c09bceedceb67838e6">Can Humor Solicit a Response?</a></h3>
+      <p class="subtitle-line">Designing and Evaluating Robot Arm Motions for Unsolicited Handovers</p>
+      <p class="meta">Study lead, FED Lab and AIR Lab, 2026–present</p>
+      <p>Can a robot make an unsolicited offer feel playful? I designed five gestures in MuJoCo and tested two with AIR Lab on a Kinova Gen3. After a pilot, we set aside a gesture that might evoke sympathy. I am preparing an expert workshop, an online evaluation and a field study to see whether humor encourages passersby to accept a flyer without feeling pressured.</p>
+      <p class="note">In preparation for IROS 2027</p>
+      <a class="project-link" href="https://app.notion.com/p/44685951fe2e81c09bceedceb67838e6">Project page</a><span class="access">Access required</span>
+    </div>
   </article>
   <article class="proj">
-    <a href="reaching-prediction.html" aria-label="Open the goal prediction project"><img src="goal-prediction.jpg" alt="A humanoid robot in simulation reaches for an object, at three points in the motion"></a>
-    <div><h3><a href="reaching-prediction.html">Goal Prediction for Multi-Robot Collaboration</a></h3>
-    <p class="meta">Course project, 2026</p>
-    <p>A robot predicts which object another robot is reaching for. Adding kinematic features and distance-based scoring raised accuracy on new object layouts from 79.2% to 87.8% at 70% of the motion.</p></div>
+    <a href="reaching-prediction.html" aria-label="Open the goal prediction project"><img src="goal-prediction.jpg" alt="A simulated Unitree G1 reaching for an object at three stages of the motion"></a>
+    <div>
+      <h3><a href="reaching-prediction.html">Goal Prediction for Multi-Robot Collaboration</a></h3>
+      <p class="meta">Individual research project, 2026</p>
+      <p>Can one robot predict which object another is reaching for without seeing its motion plan? I trained three models using DINOv2 and a GRU on 800 MuJoCo videos. Adding kinematic features and distance-based scoring improved accuracy from 79.2% to 87.8% on unseen layouts, 70% of the way through the reach.</p>
+      <a class="project-link" href="reaching-prediction.html">Project page</a>
+    </div>
+  </article>
+  <article class="proj">
+    <a href="block-sorting.html" aria-label="Open the block sorting project"><video src="block-sorting.mp4" poster="block-sorting.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A robot arm placing a block on a matching target"></video></a>
+    <div>
+      <h3><a href="block-sorting.html">Imitation Learning for Color-Based Robotic Block Sorting</a></h3>
+      <p class="meta">Team project, 2026</p>
+      <p>I co-designed the experiment with two teammates, helped collect 960 teleoperated demonstrations and trained the ACT policy. The robot sorted blocks correctly in 155 of 160 trials (96.9%) on familiar layouts. Moving the targets to new positions made it harder for the robot to match colors reliably.</p>
+      <a class="project-link" href="block-sorting.html">Project page</a>
+    </div>
   </article>
 </div></section>
 
-<section><div class="wrap">
-  <h2>Publications</h2>
+<section aria-labelledby="publications"><div class="wrap">
+  <h2 id="publications">Publications</h2>
+  <h3 class="group">Conference and Journal Papers</h3>
   <ul class="pubs">
-    <li><h3>Same User, Same GPT, Different Uses: How Writing Context Shapes College Students’ Interaction Patterns with Generative AI</h3><p>Jaehee Choi, Nakyeong Jang, <b>Sungho Kim</b>, Haedong Jeong, and Sunok Lee</p><p><i>ACM CHI 2027. To appear.</i></p></li>
-    <li><h3>Designing a Journaling System for Rumination and Analyzing User Experiences Through Self-Observation</h3><p><b>Sungho Kim</b>, Jio Yu, Hyunmin Jin, Chana Choi, Sunok Lee, and Jusub Kim</p><p><i>HCI Korea 2027. To appear.</i></p></li>
-    <li><h3><a href="https://doi.org/10.1080/10447318.2026.2727769">Unspoken into the Spoken: Visualizing Cultural Nuances in Intercultural Romantic Dyads through Generative AI-Driven Art</a></h3><p>Hyerin Im, <b>Sungho Kim</b>, Seungho Baek, Haedong Jeong, and Sunok Lee</p><p><i>International Journal of Human–Computer Interaction, 2026.</i></p></li>
-    <li><h3>“A Spear and Shield Situation Between Us”: Understanding Parent-Child Relational Tensions Shaped by Parental Control Apps Through Review Analysis</h3><p>Nakyeong Jang, <b>Sungho Kim</b>, Jaehee Choi, and Sunok Lee</p><p><i>ACM MobileHCI 2026 Extended Abstracts.</i></p></li>
+    <li><h4>Same User, Same GPT, Different Uses: How Writing Context Shapes College Students’ Interaction Patterns with Generative AI</h4><p>Jaehee Choi, Nakyeong Jang, <b>Sungho Kim</b>, Haedong Jeong, and Sunok Lee</p><p><i>ACM CHI 2027. To appear.</i></p></li>
+    <li><h4><a href="https://doi.org/10.1080/10447318.2026.2727769">Unspoken into the Spoken: Visualizing Cultural Nuances in Intercultural Romantic Dyads through Generative AI-Driven Art</a></h4><p>Hyerin Im, <b>Sungho Kim</b>, Seungho Baek, Haedong Jeong, and Sunok Lee</p><p><i>International Journal of Human–Computer Interaction, 2026.</i></p></li>
+  </ul>
+  <h3 class="group">Extended Abstracts and Posters</h3>
+  <ul class="pubs">
+    <li><h4><a href="https://dl.acm.org/doi/full/10.1145/3821581.3833114">“A Spear and Shield Situation Between Us”: Understanding Parent-Child Relational Tensions Shaped by Parental Control Apps Through Review Analysis</a></h4><p>Nakyeong Jang, <b>Sungho Kim</b>, Jaehee Choi, and Sunok Lee</p><p><i>ACM MobileHCI 2026 Extended Abstracts.</i></p></li>
+    <li><h4>Designing a Journaling System for Rumination and Analyzing User Experiences Through Self-Observation</h4><p><b>Sungho Kim</b>, Jio Yu, Hyunmin Jin, Chana Choi, Sunok Lee, and Jusub Kim</p><p><i>HCI Korea 2027. To appear.</i></p></li>
   </ul>
 </div></section>
 </main>

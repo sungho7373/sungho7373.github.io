@@ -37,7 +37,7 @@
 
 <section><div class="wrap">
   <h2>My Contribution</h2>
-  <div class="txt"><p>I co-designed the experiment with two teammates and helped organize and collect 960 demonstrations using teleoperation. We varied the target layout, color order, and block color. Our team used the demonstrations to train an ACT policy.</p></div>
+  <div class="txt"><p>I co-designed the experiment with two teammates and helped organize and collect 960 demonstrations using teleoperation. We varied the target layout, color order, and block color. I trained the ACT policy on all 960 demonstrations.</p></div>
 </div></section>
 
 <section><div class="wrap">
@@ -57,7 +57,7 @@
 
 <section><div class="wrap">
   <h2>Policy</h2>
-  <div class="txt"><p>We trained an Action Chunking with Transformers (ACT) policy. The inputs are two camera images and the current joint states. The output is a sequence of the next 15 joint and gripper commands. The policy uses new images during the motion, so it can react when the scene changes.</p></div>
+  <div class="txt"><p>I trained an Action Chunking with Transformers (ACT) policy. The inputs are two camera images and the current joint states. The output is a sequence of the next 15 joint and gripper commands. The policy uses new images during the motion, so it can react when the scene changes.</p></div>
   <div class="pair cams top" style="max-width:760px;margin-left:auto;margin-right:auto">
     <div><img src="cam_external.jpg" alt="External camera view of the arm, a red block, and four targets"><h3>External camera</h3><p>Shows the workspace and the target layout.</p></div>
     <div><img src="cam_wrist.jpg" alt="Wrist camera view of a red block"><h3>Wrist camera</h3><p>Shows the block near the gripper.</p></div>
