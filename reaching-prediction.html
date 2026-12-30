@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goal Prediction for Multi-Robot Collaboration | Sungho Kim</title>
+<meta name="description" content="A robot can predict which object another robot is reaching for by comparing the observed motion with paths computed from the other robot's kinematic model.">
+<meta property="og:title" content="Goal Prediction for Multi-Robot Collaboration">
+<meta property="og:description" content="Combining kinematic information with a vision model to predict another robot's reaching goal.">
+<link rel="stylesheet" href="bulma.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="reaching-prediction.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <h1>Goal Prediction for <span class="nb">Multi-Robot</span> Collaboration
+    <span class="sub1">Comparing Ways to Combine Kinematic Information with a Vision Model</span></h1>
+  <p class="author"><a href="index.html">Sungho Kim</a></p>
+  <p class="affil">Art &amp; Technology, Sogang University<br>Course project, Deep Learning and Computer Vision, Fall 2026</p>
+  <div class="links">
+    <a href="report.pdf">Report (Korean)</a>
+    
+  </div>
+</div></header>
+
+<main>
+
+
+<section><div class="wrap">
+  <figure style="margin-top:0">
+    <div class="frames">
+      <span class="c0"></span><span class="h">30% of the motion</span><span class="h">50%</span><span class="h">70%</span>
+      <b>Shortest path</b>
+      <img src="shortest_30.png" alt="Shortest path at 30%: the hand is above and behind the blue object"><img src="shortest_50.png" alt="Shortest path at 50%: the hand is near the blue object"><img src="shortest_70.png" alt="Shortest path at 70%: the hand is at the blue object">
+      <b>Legible path</b>
+      <img src="legible_30.png" alt="Legible path at 30%"><img src="legible_50.png" alt="Legible path at 50%: the hand bends outward toward the blue object"><img src="legible_70.png" alt="Legible path at 70%: the hand is at the blue object">
+      <b>Ambiguous path</b>
+      <img src="ambiguous_30.png" alt="Ambiguous path at 30%"><img src="ambiguous_50.png" alt="Ambiguous path at 50%: the hand is between the blue and green objects"><img src="ambiguous_70.png" alt="Ambiguous path at 70%: the hand turns toward the blue object">
+    </div>
+    <figcaption>A Unitree G1 reaches for the blue object along three different paths in MuJoCo.</figcaption>
+  </figure>
+  <p class="takeaway">Can a robot tell which object another robot is reaching for before the motion ends?</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Overview</h2>
+  <div class="txt">
+    <p>Robots from different manufacturers may not share a communication protocol. To work together, one robot must watch the other and predict its goal. Unlike a human body, a robot body often has a public kinematic model. This project tests whether that model improves goal prediction from video.</p>
+    <p>I compared three models on simulated reaching motions. When the objects were in positions that the models had not seen in training, the model that used kinematic information in both its input and its prediction score reached 87.8% accuracy at 70% of the motion. The vision-only model reached 79.2%.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Method</h2>
+  <div class="txt"><p>The observing robot computes a reference path from the other robot's hand to each of the four objects with inverse and forward kinematics. It then measures the distance between the observed hand position and each reference path. When the objects move, the robot computes new paths for the new positions.</p></div>
+  <figure><div class="scroll">
+<svg id="diagram" viewBox="0 0 960 300" role="img" aria-label="Model structure. Video goes through a frozen DINOv2 encoder to visual features, a GRU, and a goal score. Models B and C add kinematic features to the GRU input. Model C also subtracts a distance score from the goal score.">
+<defs><marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5c5c5c"/></marker></defs>
+<g fill="none" stroke="#5c5c5c" stroke-width="1.6" marker-end="url(#m)">
+<path d="M110 60H138"/><path d="M270 60H298"/><path d="M450 60H518"/><path d="M640 60H728"/><path d="M772 60H818"/>
+<path d="M374 92V178"/><path d="M190 212H218"/><path d="M450 212H478"/><path d="M579 180V94"/><path d="M374 246V276H750V248"/><path d="M750 180V84"/>
+</g>
+<g stroke-width="1.6" fill="#fff">
+<g stroke="#257de0"><rect x="10" y="28" width="100" height="64" rx="8"/><rect x="140" y="28" width="130" height="64" rx="8"/><rect x="300" y="28" width="150" height="64" rx="8"/><rect x="520" y="28" width="120" height="64" rx="8"/><rect x="820" y="28" width="130" height="64" rx="8"/></g>
+<g stroke="#f47230"><rect x="10" y="180" width="180" height="64" rx="8"/><rect x="220" y="180" width="230" height="64" rx="8"/><rect x="480" y="180" width="150" height="64" rx="8"/></g>
+<rect x="655" y="180" width="190" height="64" rx="8" stroke="#00b894"/>
+<circle cx="750" cy="60" r="20" stroke="#5c5c5c"/>
+</g>
+<g font-size="15" font-weight="600" fill="#191919" text-anchor="middle">
+<text x="60" y="65">Video</text><text x="205" y="56">DINOv2</text><text x="375" y="56">Visual features</text><text x="580" y="65">GRU</text><text x="885" y="65">Goal object</text>
+<text x="100" y="208">Reference paths</text><text x="335" y="208">Distance to each path</text><text x="555" y="208">Kinematic</text><text x="555" y="227">features</text><text x="750" y="208">Distance score</text><text x="750" y="66" font-size="20">+</text></g>
+<g font-size="13" fill="#5c5c5c" text-anchor="middle"><text x="205" y="76">frozen</text><text x="375" y="76">and hand position</text><text x="100" y="228">from the robot model</text><text x="335" y="228">plus waist and object angles</text><text x="750" y="228">closer path, higher score</text><text x="430" y="140">hand position</text></g>
+</svg></div>
+  <figcaption>Blue parts are in all three models. Models B and C add the orange parts. Only Model C adds the green part.</figcaption></figure>
+  <div class="models">
+    <div><h3><i class="key" style="background:var(--a)"></i>Model A: vision only</h3><p>Uses visual features and the hand position estimated from the video.</p></div>
+    <div><h3><i class="key" style="background:var(--b)"></i>Model B: kinematic input</h3><p>Adds the distances to the reference paths as input. The model learns how to use them.</p></div>
+    <div><h3><i class="key" style="background:var(--c)"></i>Model C: kinematic input and score</h3><p>Also lowers the score of each object in proportion to the distance from its path: <em>z</em> = <em>u</em> − <em>w</em>·<em>d</em>, where the weight <em>w</em> is learned.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Experiment</h2>
+  <div class="txt"><p>The dataset consists of MuJoCo simulations of a Unitree G1 reaching for one of four objects. The motions combine three path types with three speed profiles. All models trained on the same 800 videos. I tested them on 72 videos with the training layout and 288 videos with four new layouts, at 30%, 50%, and 70% of the motion.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Results</h2>
+  <div class="txt"><p>On new layouts, Model C was the most accurate at 50% and 70% of the motion. At 70%, it was 8.7 percentage points more accurate than Model A, and this difference was statistically significant (exact McNemar test, Bonferroni corrected). Its accuracy also changed the least from one layout to another.</p></div>
+  <div class="legend"><span><i class="key" style="background:var(--a)"></i>Model A</span><span><i class="key" style="background:var(--b)"></i>Model B</span><span><i class="key" style="background:var(--c)"></i>Model C</span></div>
+  <div class="charts">
+    <div><h3>Accuracy on new object layouts</h3><p class="sub">Percent correct by share of the motion observed</p><div class="scroll"><svg id="acc" viewBox="0 0 560 300" role="img" aria-label="Bar chart of accuracy on new layouts. Values are in the table below."></svg></div></div>
+    <div><h3>Gap between best and worst layout</h3><p class="sub">Percentage points at 70% of the motion</p><svg id="gap" viewBox="0 0 320 300" role="img" aria-label="Bar chart. Model A 25.0, Model B 18.1, Model C 2.8 percentage points."></svg></div>
+  </div>
+  <figure class="scroll"><table class="res">
+    <thead><tr><th scope="col">Accuracy (%)</th><th scope="col">30%</th><th scope="col">50%</th><th scope="col">70%</th></tr></thead>
+    <tbody>
+    <tr class="grp"><td colspan="4">New layouts (288 videos)</td></tr>
+    <tr><td>Model A</td><td><b>65.6</b></td><td>72.6</td><td>79.2</td></tr>
+    <tr><td>Model B</td><td>61.8</td><td>72.6</td><td>83.3</td></tr>
+    <tr><td>Model C</td><td>64.9</td><td><b>77.8</b></td><td><b>87.8</b></td></tr>
+    <tr class="grp"><td colspan="4">Training layout (72 videos)</td></tr>
+    <tr><td>Model A</td><td>63.9</td><td>83.3</td><td>93.1</td></tr>
+    <tr><td>Model B</td><td><b>69.4</b></td><td>83.3</td><td><b>94.4</b></td></tr>
+    <tr><td>Model C</td><td>62.5</td><td>83.3</td><td>91.7</td></tr>
+    </tbody></table></figure>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Limitations and Next Step</h2>
+  <div class="txt">
+    <p>Kinematic information did not improve accuracy on new layouts at 30% of the motion, and the difference between Models B and C was not significant after correction. The study used one robot type, a fixed camera, and known object positions in simulation. Models B and C also received the object and waist angles, so the effect of the kinematic model alone needs a separate test.</p>
+    <p>The next step is a shared task with two different robots. One robot will predict the other's goal and choose a different object. The test will measure whether prediction reduces duplicate work and total task time.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>The layout of this page is based on the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, which was adapted from the <a href="https://nerfies.github.io">Nerfies</a> project page. This website is licensed under a <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+</div></footer>
+<div id="tip" role="status"></div>
+<script>
+(function(){
+const N='http://www.w3.org/2000/svg',C=['#257de0','#f47230','#00b894'],M=['Model A','Model B','Model C'],tip=document.getElementById('tip');
+const el=(p,t,a,s)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;p.appendChild(e);return e};
+function chart(id,groups,max,ticks,unit,bw,W){
+  const s=document.getElementById(id),x0=34,y0=262,h=232,y=v=>y0-v/max*h,gw=(W-x0)/groups.length;
+  ticks.forEach(t=>{el(s,'line',{x1:x0,x2:W,y1:y(t),y2:y(t),stroke:t?'#e9e9e9':'#9a9a9a'});el(s,'text',{x:x0-8,y:y(t)+4,'text-anchor':'end','font-size':13,fill:'#666'},t)});
+  groups.forEach((g,i)=>{const n=g.v.length,tot=n*bw+(n-1)*3,sx=x0+gw*i+(gw-tot)/2;
+    g.v.forEach((d,j)=>{const x=sx+j*(bw+3),t=y(d.v),r=4;
+      const b=el(s,'path',{class:'bar',fill:C[d.m],d:`M${x} ${y0}V${t+r}Q${x} ${t} ${x+r} ${t}H${x+bw-r}Q${x+bw} ${t} ${x+bw} ${t+r}V${y0}Z`});
+      el(s,'text',{x:x+bw/2,y:t-7,'text-anchor':'middle','font-size':13.5,'font-weight':600,fill:'#191919'},d.v.toFixed(1));
+      const msg=M[d.m]+(g.tip||'')+': '+d.v.toFixed(1)+unit;
+      b.addEventListener('pointermove',e=>{tip.textContent=msg;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+12,innerWidth-230)+'px';tip.style.top=(e.clientY-40)+'px'});
+      b.addEventListener('pointerleave',()=>tip.style.opacity=0)});
+    el(s,'text',{x:x0+gw*i+gw/2,y:y0+24,'text-anchor':'middle','font-size':14.5,fill:'#444'},g.n)});
+}
+const D={'30%':[65.6,61.8,64.9],'50%':[72.6,72.6,77.8],'70%':[79.2,83.3,87.8]};
+chart('acc',Object.entries(D).map(([k,v])=>({n:k,tip:' at '+k,v:v.map((x,m)=>({v:x,m}))})),100,[0,25,50,75,100],'%',42,560);
+chart('gap',[25,18.1,2.8].map((v,m)=>({n:M[m],v:[{v,m}]})),30,[0,10,20,30],' points',42,320);
+})();
+</script>
+</body>
+</html>

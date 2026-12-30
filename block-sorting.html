@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block Sorting under Changing Target Layouts | Sungho Kim</title>
+<meta name="description" content="A robot arm learned to sort colored blocks from 960 demonstrations and succeeded in 155 of 160 trials.">
+<meta property="og:title" content="Block Sorting under Changing Target Layouts">
+<meta property="og:description" content="A robot arm learned to sort colored blocks from 960 demonstrations and succeeded in 155 of 160 trials.">
+<link rel="stylesheet" href="bulma.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="block-sorting.css">
+</head>
+<body>
+
+<header class="top" style="padding-bottom:16px"><div class="wrap">
+  <h1>Block Sorting with a Robot Arm
+    <span class="sub1">Imitation Learning under Changing Target Layouts</span></h1>
+  
+  <p class="author"><a href="index.html">Sungho Kim</a> and two teammates</p>
+  <p class="affil">Sogang University<br>Course project, AI Robotics, Fall 2026</p>
+</div></header>
+
+<main>
+<section style="padding-top:20px"><div class="wrap">
+  <figure style="margin-top:0"><video src="trials.mp4" poster="trials.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Seventeen test trials side by side"></video></figure>
+  <p class="takeaway">Can a robot arm still sort blocks correctly when the block and the targets move?</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Overview</h2>
+  <div class="txt">
+    <p>Our team studied whether a ROBOTIS OMX-AI arm could place a block on a target of the same color when the block position and target arrangement changed.</p>
+    <p>The policy succeeded in 155 of 160 trials (96.9%) on familiar layouts. We then tested how the robot responded to new colors and target positions.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>My Contribution</h2>
+  <div class="txt"><p>I co-designed the experiment with two teammates and helped organize and collect 960 demonstrations using teleoperation. We varied the target layout, color order, and block color. Our team used the demonstrations to train an ACT policy.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Data Collection</h2>
+  <div class="pair">
+    <div><video src="teleop.mp4" poster="teleop.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="An operator moves the leader arm and the follower arm copies the motion"></video></div>
+    <div>
+      <p>An operator moved a leader arm, and the follower arm copied the motion. We recorded camera images, joint states, and gripper commands.</p>
+      <div class="layouts" style="margin:24px 0">
+        <div><div class="board" role="img" aria-label="Plus layout: targets above, below, left, and right of the block"><i></i><i class="y"></i><i></i><i class="g"></i><i class="s"></i><i class="r"></i><i></i><i class="b"></i><i></i></div><span>Plus layout</span></div>
+        <div><div class="board" role="img" aria-label="X layout: targets on the four diagonals of the block"><i class="r"></i><i></i><i class="b"></i><i></i><i class="s"></i><i></i><i class="y"></i><i></i><i class="g"></i></div><span>X layout</span></div>
+      </div>
+      <p>2 layouts × 24 color orders × 4 block colors × 5 repetitions = <b>960 demonstrations</b>. We also moved the start position of the block by about 2–3 cm.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Policy</h2>
+  <div class="txt"><p>We trained an Action Chunking with Transformers (ACT) policy. The inputs are two camera images and the current joint states. The output is a sequence of the next 15 joint and gripper commands. The policy uses new images during the motion, so it can react when the scene changes.</p></div>
+  <div class="pair cams top" style="max-width:760px;margin-left:auto;margin-right:auto">
+    <div><img src="cam_external.jpg" alt="External camera view of the arm, a red block, and four targets"><h3>External camera</h3><p>Shows the workspace and the target layout.</p></div>
+    <div><img src="cam_wrist.jpg" alt="Wrist camera view of a red block"><h3>Wrist camera</h3><p>Shows the block near the gripper.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Results</h2>
+  <div class="txt"><p>We ran 160 trials with two color orders in each layout. A trial was a success if the arm picked up the block and placed it on the target of the same color. The layouts and colors in this test were also in the training data.</p></div>
+  <figure class="scroll"><table class="res">
+    <thead><tr><th scope="col">Successes / trials</th><th scope="col">Plus layout</th><th scope="col">X layout</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+    <tr><td>Red</td><td>20 / 20</td><td>20 / 20</td><td>40 / 40</td></tr>
+    <tr><td>Yellow</td><td>18 / 20</td><td>20 / 20</td><td>38 / 40</td></tr>
+    <tr><td>Green</td><td>19 / 20</td><td>19 / 20</td><td>38 / 40</td></tr>
+    <tr><td>Blue</td><td>19 / 20</td><td>20 / 20</td><td>39 / 40</td></tr>
+    <tr><td><b>All</b></td><td><b>76 / 80 (95.0%)</b></td><td><b>79 / 80 (98.8%)</b></td><td><b>155 / 160 (96.9%)</b></td></tr>
+    </tbody></table></figure>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Outside the Training Conditions</h2>
+  <div class="clips">
+    <div class="clip"><video src="intervention.mp4" poster="intervention.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="A person takes the red block away and the arm picks it up again"></video><h3>A person moves the block</h3><p>A person took the red block away and put it back in the center. The arm picked it up again and placed it on the red target. (2× speed)</p></div>
+    <div class="clip"><video src="orange.mp4" poster="orange.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="The arm places an orange block on the red target"></video><h3>New block colors</h3><p>The arm placed the orange block on the red target in 16 of 21 trials. It placed the purple block on the blue target in 12 of 20 trials.</p></div>
+    <div class="clip wide"><video src="position.mp4" poster="position.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Wrist and external camera views while the arm sorts a green block that started farther from the center"></video><h3>Farther start position</h3><p>The block started farther from the center than in training. The arm still picked it up and placed it on the green target. The views are from the wrist camera (left) and the external camera (right).</p></div>
+    <div class="clip wide"><div class="duo"><video src="layout_1.mp4" poster="layout_1.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="A layout with three targets"></video><video src="layout_2.mp4" poster="layout_2.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="A layout with four targets in new positions"></video></div><h3>New target layouts</h3><p>We changed the number and the positions of the targets on a 3×3 grid. The clips show successful trials, but only about half of the trials succeeded. (2× speed)</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What We Learned</h2>
+  <div class="txt">
+    <p>The policy was reliable on the layouts in the training data, and in the demonstration it recovered when a person moved the block. It did not consistently find the target of the same color when the targets were in new positions. This result suggests that the policy learned the trained target positions together with the color rule.</p>
+    <p>The tests outside the training conditions were small, and the success rate on new layouts is only an estimate. A next step is to add varied target positions to the demonstrations and measure the new layouts with a fixed number of trials.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>The layout of this page is based on the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, which was adapted from the <a href="https://nerfies.github.io">Nerfies</a> project page. This website is licensed under a <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+</div></footer>
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.autoplay=false;v.pause()});</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+:root{--ink:#191919;--ink2:#5c5c5c;--line:#e3e3e3;--link:#1c62b5}
+body{font-family:Inter,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.65}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+a{color:var(--link)}a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid #257de0;outline-offset:3px}
+header{padding:72px 0 20px}
+h1{font-size:clamp(2.2rem,6vw,3rem);font-weight:700;line-height:1.1}
+.role{color:var(--ink2);font-size:1.1rem;margin-top:10px}
+.bio{max-width:720px;margin-top:22px}.bio p+p{margin-top:12px}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-weight:500}
+section{padding:34px 0}
+h2{font-size:1.6rem;font-weight:700;line-height:1.25;margin-bottom:20px}
+.proj{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:center}
+.proj+.proj{margin-top:32px}
+.proj video,.proj img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:#f1f1f1}
+.proj h3{font-size:1.2rem;font-weight:700;line-height:1.35}
+.proj .meta{color:var(--ink2);font-size:.95rem;margin:4px 0 8px}
+.pubs li{padding:16px 0;border-top:1px solid var(--line)}.pubs li:last-child{border-bottom:1px solid var(--line)}
+.pubs h3{font-weight:600;line-height:1.45}.pubs p{font-size:1rem;color:#333}.pubs i{color:var(--ink2)}
+footer{color:var(--ink2);font-size:.92rem;padding:20px 0 48px}
+@media(max-width:680px){header{padding-top:44px}.proj{grid-template-columns:1fr;gap:14px}}
