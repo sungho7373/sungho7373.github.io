@@ -14,7 +14,7 @@
   <h1>Sungho Kim</h1>
   <p class="role">M.S. student in Media Engineering, Sogang University</p>
   <img class="portrait" src="sungho-kim.webp" width="159" height="205" alt="Sungho Kim">
-  <p class="affiliation">I am a graduate researcher in FED Lab, advised by Prof. Sunok Lee. I also collaborate with Prof. Changjoo Nam and his team in AIR Lab.</p>
+  <p class="affiliation">I study human–robot interaction in FED Lab under the supervision of Prof. Sunok Lee. My research focuses on assistive robots for older adults and robot behavior design. I also work with Prof. Changjoo Nam’s AIR Lab to study how expressive robot arm movements affect task performance.</p>
   <div class="links">
     <a href="mailto:sungho7373@sogang.ac.kr">sungho7373@sogang.ac.kr</a>
     <a href="https://scholar.google.com/citations?hl=en&amp;user=aK6qIVQAAAAJ">Google Scholar</a>
@@ -25,9 +25,9 @@
 <section aria-labelledby="interests"><div class="wrap">
   <h2 id="interests">Research Interests</h2>
   <div class="bio">
-    <p>What kind of robot would I want to live with? I imagine one that notices when I need a hand, knows when to step back, and occasionally makes me laugh. I study how robots can learn to make those choices for people with different needs and preferences.</p>
-    <p>My work with older adults has made me especially attentive to people whose needs are often overlooked as technology advances. In a study with 23 older adults, I explored why the same mistake by a robot arm might count as a failure for one person and be perfectly acceptable to another.</p>
-    <p>I want to use what people tell us about these experiences to shape how robots perceive a situation and decide what to do next. For example, how should a robot respond after a mistake? When it offers help, how can it make it easy for someone to say no?</p>
+    <p>I believe robots will soon become a familiar part of everyday life. I study what makes people willing to welcome a robot into their living space and continue using it over time.</p>
+    <p>My research focuses on people whose needs and experiences are often overlooked as technology advances. In a study with 23 older adults, I examined why people interpreted the same robot error differently and how their expectations shaped their willingness to keep using the robot.</p>
+    <p>I study how robots can infer a person’s intentions from context and adapt their behavior to individual needs and preferences. I aim to use these insights to guide robot perception, decision-making and motion generation. My goal is to make robots useful and comfortable to live with for people with diverse needs.</p>
   </div>
   <p class="keywords">Human–Robot Interaction, Assistive Robotics, Robot Behavior Design, Human-Centered Robotics</p>
 </div></section>
@@ -35,7 +35,7 @@
 <section aria-labelledby="projects"><div class="wrap">
   <h2 id="projects">Selected Projects</h2>
   <article class="proj">
-    <a href="https://app.notion.com/p/44685951fe2e81c09bceedceb67838e6" aria-label="Can Humor Solicit a Response? Private project page on Notion">
+    <a href="https://app.notion.com/p/44685951fe2e81c09bceedceb67838e6" aria-label="Can Humor Solicit a Response? Project page on Notion">
       <svg class="art" viewBox="0 0 400 300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
         <rect width="400" height="300" fill="#eff4fa"/>
         <ellipse cx="175" cy="249" rx="138" ry="8" fill="#dae5f2"/>
@@ -65,9 +65,10 @@
       <h3><a href="https://app.notion.com/p/44685951fe2e81c09bceedceb67838e6">Can Humor Solicit a Response?</a></h3>
       <p class="subtitle-line">Designing and Evaluating Robot Arm Motions for Unsolicited Handovers</p>
       <p class="meta">Study lead, FED Lab and AIR Lab, 2026–present</p>
-      <p>Can a robot make an unsolicited offer feel playful? I designed five gestures in MuJoCo and tested two with AIR Lab on a Kinova Gen3. After a pilot, we set aside a gesture that might evoke sympathy. I am preparing an expert workshop, an online evaluation and a field study to see whether humor encourages passersby to accept a flyer without feeling pressured.</p>
+      <p>I study how humor in a robot arm’s movements affects task success when the robot offers an object no one has requested. In a flyer distribution task, I define success as the proportion of passersby who accept a flyer.</p>
+      <p style="margin-top:10px">I designed five reference motions in MuJoCo and co-designed gestures for a Kinova Gen3 arm with AIR Lab. Building on our pilot, I am preparing an expert workshop, an online evaluation and a field experiment to examine how humor affects flyer acceptance and how much pressure people feel to accept.</p>
       <p class="note">In preparation for IROS 2027</p>
-      <a class="project-link" href="https://app.notion.com/p/44685951fe2e81c09bceedceb67838e6">Project page</a><span class="access">Access required</span>
+      <a class="project-link" href="https://app.notion.com/p/44685951fe2e81c09bceedceb67838e6">Project page</a>
     </div>
   </article>
   <article class="proj">
@@ -75,7 +76,8 @@
     <div>
       <h3><a href="reaching-prediction.html">Goal Prediction for Multi-Robot Collaboration</a></h3>
       <p class="meta">Individual research project, 2026</p>
-      <p>Can one robot predict which object another is reaching for without seeing its motion plan? I trained three models using DINOv2 and a GRU on 800 MuJoCo videos. Adding kinematic features and distance-based scoring improved accuracy from 79.2% to 87.8% on unseen layouts, 70% of the way through the reach.</p>
+      <p>I studied how robots of different types can predict each other’s reaching goals without communicating directly. When the other robot’s joint structure and link lengths are known, they can be used to compute reference paths to each object. I tested whether distances to these paths improve predictions from video.</p>
+      <p style="margin-top:10px">I trained three models using DINOv2 and a GRU on 800 MuJoCo videos. With 70% of the reach observed, adding kinematic features and distance-based scoring improved accuracy on unseen layouts from 79.2% to 87.8%. The gap between the best and worst layouts narrowed from 25.0 to 2.8 percentage points.</p>
       <a class="project-link" href="reaching-prediction.html">Project page</a>
     </div>
   </article>
@@ -84,7 +86,8 @@
     <div>
       <h3><a href="block-sorting.html">Imitation Learning for Color-Based Robotic Block Sorting</a></h3>
       <p class="meta">Team project, 2026</p>
-      <p>I co-designed the experiment with two teammates, helped collect 960 teleoperated demonstrations and trained the ACT policy. The robot sorted blocks correctly in 155 of 160 trials (96.9%) on familiar layouts. Moving the targets to new positions made it harder for the robot to match colors reliably.</p>
+      <p>I used imitation learning to teach a robot arm to sort blocks by color and tested how well the learned policy generalized to changes in its environment.</p>
+      <p style="margin-top:10px">I co-designed the experiment with two teammates and helped collect 960 teleoperated demonstrations. I was responsible for training the ACT policy. The robot succeeded in 155 of 160 trials (96.9%) on familiar layouts. I also evaluated how it handled new block colors, changes in target positions and human intervention.</p>
       <a class="project-link" href="block-sorting.html">Project page</a>
     </div>
   </article>
